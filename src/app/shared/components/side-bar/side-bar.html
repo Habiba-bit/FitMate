@@ -1,0 +1,48 @@
+<aside class="sidebar">
+
+  <div class="logo">
+
+    <div class="logo-icon">
+      <mat-icon>favorite</mat-icon>
+    </div>
+
+    <h2>FitMate</h2>
+
+  </div>
+
+  <nav>
+
+
+
+    <a
+      routerLink="/profile"
+      routerLinkActive="active">
+
+      <mat-icon>person</mat-icon>
+
+      <span>Profile</span>
+
+    </a>
+<a
+      routerLink="/home"
+      routerLinkActive="active">
+
+      <mat-icon>home</mat-icon>
+
+      <span>Home</span>
+
+    </a>
+
+ 
+
+  </nav>
+
+  <button class="logout" (click)="logout()">
+
+    <mat-icon>logout</mat-icon>
+
+    Logout
+
+  </button>
+
+</aside>

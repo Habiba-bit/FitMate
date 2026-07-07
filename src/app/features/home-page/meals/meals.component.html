@@ -1,0 +1,53 @@
+<app-statistics-widgets
+  [todayPlan]="planOfToday()"
+  [eatenCalories]="eatenCalories()"
+  [burnedCalories]="burnedCalories()"
+></app-statistics-widgets>
+<app-analysis (workoutAdded)="WorkoutCompleted($event)"></app-analysis>
+
+<section class="today-plan">
+  <div class="section-header">
+    <h2>Today's Plan</h2>
+    <app-generate-plan (planGenerated)="onPlanGenerated($event)"> </app-generate-plan>
+  </div>
+  @if (loadingMeals()) {
+    <p>Click on "Generate Plan" button to get your meals</p>
+  } @else if (meals().length === 0) {
+    <p>No meal plan for today yet.</p>
+  } @else {
+    <div class="meal-grid">
+      @for (meal of meals(); track meal.mealType) {
+        <article class="meal-card" (click)="selectMeal(meal)">
+          <div class="image-wrapper">
+            <img [src]="mealImage(meal.mealType)" [alt]="meal.mealType" />
+
+            <span class="badge">
+              {{ meal.mealType }}
+            </span>
+          </div>
+
+          <div class="content">
+            <h3>{{ meal.mealType }}</h3>
+
+            <p class="foods">
+              @for (food of meal.foodItems; track food) {
+                <span>{{ food }}</span>
+              }
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="footer">
+              <div class="calories">🔥 {{ meal.totalCalories }} kcal</div>
+
+              <mat-checkbox [checked]="meal.eaten" (change)="toggleEaten(meal)">
+                Eaten
+              </mat-checkbox>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+    <app-meals-details [meal]="selectedMeal()" (closed)="closeMealDetails()"> </app-meals-details>
+  }
+</section>

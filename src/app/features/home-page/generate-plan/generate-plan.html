@@ -1,0 +1,15 @@
+<mat-card class="generate-card">
+  <div class="content">
+    @if (!loading()) {
+      <button mat-flat-button class="generate-btn" (click)="generatePlan()">Generate Plan</button>
+
+      @if (errorMessage()) {
+        <div class="error">
+          {{ errorMessage() }}
+        </div>
+      }
+    } @else {
+      <mat-spinner diameter="45"></mat-spinner>
+    }
+  </div>
+</mat-card>

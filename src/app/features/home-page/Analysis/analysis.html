@@ -1,0 +1,126 @@
+<div class="section-header">
+  <h2>Your Analysis</h2>
+</div>
+<div class="wellness-layout">
+  <div class="left-column">
+    <mat-card class="wellness-card workout">
+      <div class="card-header">
+        <div class="icon">
+          <mat-icon>fitness_center</mat-icon>
+        </div>
+
+        <div>
+          <h3>Workout</h3>
+          <span>Calories Burned</span>
+        </div>
+      </div>
+
+      <h1>{{ workoutCalories }} kcal</h1>
+
+      <mat-progress-bar mode="determinate" [value]="workoutProgress"> </mat-progress-bar>
+      <p class="status-text">
+        {{ workoutStatus }}
+      </p>
+      <button mat-flat-button color="primary" (click)="toggleForm()">
+        @if (!showForm) {
+          + Add Workout
+        } @else {
+          Cancel
+        }
+      </button>
+
+      @if (showForm) {
+        <div class="workout-form">
+          <div class="form-header">
+            <h4>Add Workout</h4>
+
+            <p>Log today's exercise</p>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Workout Name</mat-label>
+
+            <input matInput [(ngModel)]="workoutName" placeholder="Running, Cycling, Gym..." />
+
+            <mat-icon matSuffix>fitness_center</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Calories Burned</mat-label>
+
+            <input matInput type="number" [(ngModel)]="calories" placeholder="250" />
+
+            <span matTextSuffix>kcal</span>
+          </mat-form-field>
+
+          <div class="actions">
+            <button mat-stroked-button class="cancel-btn" (click)="toggleForm()">Cancel</button>
+
+            <button mat-flat-button class="save-btn" (click)="saveWorkout()">Save Workout</button>
+          </div>
+        </div>
+      }
+    </mat-card>
+
+    <!-- Water -->
+
+    <mat-card class="wellness-card water">
+      <div class="card-header">
+        <div class="icon">
+          <mat-icon>water_drop</mat-icon>
+        </div>
+
+        <div>
+          <h3>Water</h3>
+
+          <span>Today's Intake</span>
+        </div>
+      </div>
+
+      <h1>{{ water }} / 3 L</h1>
+
+      <mat-progress-bar mode="determinate" [value]="waterProgress"> </mat-progress-bar>
+      <p class="status-text">
+        {{ waterStatus }}
+      </p>
+      <div class="water-buttons">
+        <button mat-mini-fab color="primary" (click)="drinkWater()">+</button>
+
+        <span>250 ml</span>
+      </div>
+    </mat-card>
+
+    <!-- Sleep -->
+
+    <mat-card class="wellness-card sleep">
+      <div class="card-header">
+        <div class="icon">
+          <mat-icon>bedtime</mat-icon>
+        </div>
+
+        <div>
+          <h3>Sleep</h3>
+
+          <span>Last Night</span>
+        </div>
+      </div>
+
+      <h1>{{ sleepHours }} hrs</h1>
+
+      <mat-progress-bar mode="determinate" [value]="sleepProgress"> </mat-progress-bar>
+      <p class="status">
+        {{ sleepStatus }}
+      </p>
+
+      <div class="sleep-buttons">
+        <button mat-mini-fab (click)="decreaseSleep()">-</button>
+
+        <button mat-mini-fab color="primary" (click)="increaseSleep()">+</button>
+      </div>
+    </mat-card>
+  </div>
+  
+  <div class="right-column">
+    <app-weight-history-chart></app-weight-history-chart>
+  </div>
+</div>

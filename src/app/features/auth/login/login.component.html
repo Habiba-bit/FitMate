@@ -1,0 +1,73 @@
+<div class="login-page">
+  <div class="left-panel">
+    <div class="logo">
+      <div class="logo-icon">
+        <img src="assets/icons/weight.png" alt="FitMate Logo" />
+      </div>
+      <span>FitMate</span>
+    </div>
+    <div class="content">
+      <h1>
+        Track Your Fitness
+        <br />
+        Journey
+      </h1>
+      <p>
+        Monitor your workouts, nutrition, and progress all in one place. Achieve your fitness goals
+        with data-driven insights.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <img src="assets/icons/analysis.png" alt="Real-time Analytics" />
+          Real-time Analytics
+        </div>
+
+        <div class="feature">
+          <img src="assets/icons/heart-rate.png" alt="Health Monitoring" />
+          Health Monitoring
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="login-card">
+      <h2>Welcome Back</h2>
+
+      <p class="subtitle">Sign in to continue your fitness journey</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <label>Email Address</label>
+
+        <div class="input-group">
+          <img src="assets/icons/email.png" alt="Email Icon" />
+          <input type="email" placeholder="your.email@example.com" formControlName="email" />
+        </div>
+
+        <label>Password</label>
+
+        <div class="input-group">
+          <input type="password" placeholder="Enter your password" formControlName="password" />
+          <img src="assets/icons/locked-computer.png" alt="Password Icon" />
+        </div>
+
+        <div class="options">
+          <a routerLink="/forgot-password"> Forgot password? </a>
+        </div>
+    <div class="error-message" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+        <button type="submit" [disabled]="loading">
+          {{ loading ? 'Signing In...' : 'Sign In' }}
+        </button>
+    
+      </form>
+
+      <div class="signup">
+        Don't have an account?
+
+        <a routerLink="/register"> Sign up </a>
+      </div>
+    </div>
+  </div>
+</div>

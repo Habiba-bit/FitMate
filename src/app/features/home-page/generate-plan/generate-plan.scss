@@ -1,0 +1,28 @@
+.generate-card {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.generate-btn {
+  background-color: #65a30d !important;
+  color: white !important;
+  padding: 26px 35px !important;
+  border-radius: 14px !important;
+  font-size: 16px;
+  font-weight: 600;
+
+  &:hover {
+    background-color: #4d7c0f !important;
+  }
+}
+
+.error {
+  color: #d32f2f;
+  font-weight: 600;
+}

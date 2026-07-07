@@ -1,0 +1,39 @@
+@if (meal()) {
+  <div class="details-overlay" (click)="close()">
+    <div class="details-panel" (click)="$event.stopPropagation()">
+      <div class="details-header">
+        <h3>{{ meal()?.mealType }}</h3>
+        <button mat-icon-button (click)="close()" aria-label="Close" class="close-btn">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      @if (loading()) {
+        <p class="status">Loading ingredients…</p>
+      } @else if (error()) {
+        <p class="status error">{{ error() }}</p>
+      } @else if (mealDetail(); as detail) {
+        <div class="summary">🔥 {{ detail.totalCalories }} kcal</div>
+
+        <ul class="ingredient-list">
+          @for (ingredient of detail.ingredients; track ingredient.id) {
+            <li class="ingredient-row">
+              <div class="ingredient-name">
+                {{ ingredient.foodName }}
+                <span class="grams">{{ ingredient.grams }} g</span>
+              </div>
+              <div class="ingredient-macros">
+                <span>{{ ingredient.calories }} kcal</span>
+                <span>Protein: {{ ingredient.protein }}g</span>
+                <span>Carbs: {{ ingredient.carbs }}g</span>
+                <span>Fats: {{ ingredient.fats }}g</span>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="status">No details found for this meal.</p>
+      }
+    </div>
+  </div>
+}

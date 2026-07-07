@@ -1,0 +1,162 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+  <main class="content">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div>
+          <h2>Profile</h2>
+          <p>Manage your health information</p>
+        </div>
+
+        <div>
+          @if (!isEditMode) {
+            <button mat-flat-button color="primary" (click)="editProfile()">
+              <mat-icon>edit</mat-icon>
+              Edit
+            </button>
+          }
+
+          @if (isEditMode) {
+            <div class="action-buttons">
+              <button mat-stroked-button color="warn" (click)="cancelEdit()">Cancel</button>
+              <button mat-flat-button color="primary" [disabled]="isSaving" (click)="saveProfile()">
+                <mat-icon>save</mat-icon>
+                {{ isSaving ? 'Saving...' : 'Save' }}
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+      @if (shouldUpdateMonthlyWeight) {
+        <div class="monthly-weight-alert">
+          {{ monthlyWeightMessage }}
+        </div>
+      }
+      <form [formGroup]="profileForm">
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Full Name</mat-label>
+
+            <input matInput type="text" formControlName="fullName" />
+
+            @if (isFieldInvalid('fullName')) {
+              <mat-error>
+                {{ getErrorMessage('fullName') }}
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" />
+            @if (isFieldInvalid('email')) {
+              <mat-error>
+                {{ getErrorMessage('email') }}
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Age</mat-label>
+            <input matInput type="number" formControlName="age" />
+            @if (isFieldInvalid('age')) {
+              <mat-error>
+                {{ getErrorMessage('age') }}
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Height (cm)</mat-label>
+            <input matInput type="number" formControlName="height" />
+            @if (isFieldInvalid('height')) {
+              <mat-error>
+                {{ getErrorMessage('height') }}
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Weight (kg)</mat-label>
+            <input matInput type="number" formControlName="weight" />
+            @if (isFieldInvalid('weight')) {
+              <mat-error>
+                {{ getErrorMessage('weight') }}
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Activity Level</mat-label>
+            <mat-select formControlName="activityLevel">
+              @for (activity of activityLevels; track activity.value) {
+                <mat-option [value]="activity.value">
+                  {{ activity.label }}
+                </mat-option>
+              }
+            </mat-select>
+
+            @if (isFieldInvalid('activityLevel')) {
+              <mat-error>
+                {{ getErrorMessage('activityLevel') }}
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Goal</mat-label>
+            <mat-select formControlName="goal">
+              @for (goal of goals; track goal.value) {
+                <mat-option [value]="goal.value">
+                  {{ goal.label }}
+                </mat-option>
+              }
+            </mat-select>
+
+            @if (isFieldInvalid('goal')) {
+              <mat-error>
+                {{ getErrorMessage('goal') }}
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Allergies</mat-label>
+
+            <mat-select multiple formControlName="allergies">
+              @for (allergy of allergies; track allergy.value) {
+                <mat-option [value]="allergy.value">
+                  {{ allergy.label }}
+                </mat-option>
+              }
+            </mat-select>
+
+            @if (isFieldInvalid('allergies')) {
+              <mat-error>
+                {{ getErrorMessage('allergies') }}
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Medical Conditions</mat-label>
+
+            <mat-select multiple formControlName="medicalConditions">
+              @for (condition of medicalConditions; track condition.value) {
+                <mat-option [value]="condition.value">
+                  {{ condition.label }}
+                </mat-option>
+              }
+            </mat-select>
+
+            @if (isFieldInvalid('medicalConditions')) {
+              <mat-error>
+                {{ getErrorMessage('medicalConditions') }}
+              </mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>

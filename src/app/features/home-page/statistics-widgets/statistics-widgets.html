@@ -1,0 +1,48 @@
+<div class="summary-grid">
+
+  <mat-card class="summary-card">
+    <div class="icon goal">
+      <img src="assets/icons/target.png" alt="Goal" />
+    </div>
+    <div class="label">Goal</div>
+    <div class="value">
+      {{ plannedCalories() }}
+    </div>
+    <div class="footer">kcal daily target</div>
+  </mat-card>
+
+  <mat-card class="summary-card">
+    <div class="icon eaten">
+      <img src="assets/icons/dish.png" alt="Eaten" />
+    </div>
+    <div class="label">Eaten</div>
+    <div class="value">
+      {{ eatenCalories() }}
+    </div>
+    <div class="footer"> 
+      {{ (eatenCalories() / plannedCalories()) * 100 | number: '1.0-0' }}% of daily goal
+    </div>
+  </mat-card>
+
+  <mat-card class="summary-card">
+    <div class="icon burned">
+      <img src="assets/icons/fire.png" alt="Burned" />
+    </div>
+    <div class="label">Burned</div>
+    <div class="value">
+      {{ burnedCalories() }}
+    </div>
+    <div class="footer">kcal burned today</div>
+  </mat-card>
+
+  <mat-card class="summary-card remaining">
+    <div class="icon left">
+      <img src="assets/icons/remaining.png" alt="Remaining" />
+    </div>
+    <div class="label">Remaining</div>
+    <div class="value">
+      {{ remainingCalories() }}
+    </div>
+    <div class="footer">kcal remaining today</div>
+  </mat-card>
+</div>

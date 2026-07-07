@@ -1,0 +1,212 @@
+<div class="register-page">
+  <div class="register-card">
+    <div class="header">
+      <h1>Create Your Account</h1>
+      <p>Start your journey to better health today</p>
+    </div>
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon">
+            <img src="assets/icons/user.png" alt="Personal Information" />
+          </div>
+          <div>
+            <h3>Personal Information</h3>
+            <span>Tell us about yourself</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>Full Name</label>
+
+            <div class="input-group">
+              <img src="assets/icons/id-card.png" />
+              <input type="text" formControlName="fullName" placeholder="John Doe" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address </label>
+
+            <div class="input-group">
+              <img src="assets/icons/email.png" alt="Email Icon" />
+
+              <input type="email" formControlName="email" placeholder="john@example.com" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password </label>
+
+          <div class="input-group">
+            <img src="assets/icons/locked-computer.png" alt="Password Icon" />
+
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Create a strong password"
+            />
+
+            <button type="button" class="eye-btn" (click)="togglePassword()">
+              <img
+                [src]="showPassword ? 'assets/icons/hide.png' : 'assets/icons/view.png'"
+                [alt]="showPassword ? 'Hide password' : 'Show password'"
+              />
+            </button>
+          </div>
+
+          <small> Must be at least 8 characters. </small>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>Age </label>
+
+            <div class="input-group">
+              <input type="number" formControlName="age" placeholder="25" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Gender</label>
+
+            <div class="input-group">
+              <select formControlName="gender">
+                <option [ngValue]="null" disabled>Select Gender</option>
+
+                @for (gender of genders; track gender.value) {
+                  <option [ngValue]="gender.value">
+                    {{ gender.label }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>Height (cm)</label>
+
+            <div class="input-group">
+              <input type="number" formControlName="height" placeholder="170" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Weight (kg)</label>
+
+            <div class="input-group">
+              <input type="number" formControlName="weight" placeholder="70" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon">
+            <img src="assets/icons/news.png" />
+          </div>
+
+          <div>
+            <h3>Health Information</h3>
+
+            <span> Help us personalize your experience </span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>Goal</label>
+
+            <div class="input-group">
+              <img src="assets/icons/goal.png" alt="Password Icon" />
+              <select formControlName="goal">
+                <option [ngValue]="null" disabled>Select Goal</option>
+
+                @for (goal of goals; track goal.value) {
+                  <option [ngValue]="goal.value">
+                    {{ goal.label }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Activity Level</label>
+
+            <div class="input-group">
+              <img src="assets/icons/exercise.png" alt="Password Icon" />
+
+              <select formControlName="activityLevel">
+                <option [ngValue]="null" disabled>Select Activity Level</option>
+
+                @for (activity of activityLevels; track activity.value) {
+                  <option [ngValue]="activity.value">
+                    {{ activity.label }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Medical Conditions</label>
+
+          <ng-select
+            [items]="medicalConditions"
+            bindLabel="label"
+            bindValue="value"
+            [multiple]="true"
+            [closeOnSelect]="false"
+            [searchable]="true"
+            placeholder="Select medical conditions"
+            formControlName="medicalConditions"
+          >
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label>Allergies</label>
+
+          <ng-select
+            [items]="allergies"
+            bindLabel="label"
+            bindValue="value"
+            [multiple]="true"
+            [closeOnSelect]="false"
+            [searchable]="true"
+            placeholder="Select allergies"
+            formControlName="allergies"
+          >
+          </ng-select>
+        </div>
+      </div>
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+      <button class="register-btn" type="submit" [disabled]="loading">
+        @if (!loading) {
+          <span> Create Account </span>
+        }
+
+        @if (loading) {
+          <span> Creating Account... </span>
+        }
+      </button>
+
+      <div class="login-link">
+        Already have an account?
+
+        <a routerLink="/login"> Sign In </a>
+      </div>
+    </form>
+  </div>
+</div>
